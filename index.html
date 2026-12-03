@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guna-Sadhana | 26 Qualities of a Vaishnava</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title">Guna-Sadhana</h1>
+          <p class="brand-subtitle">78-Day Vaishnava Character Studio &bull; CC Madhya 22.78–80</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="progress-pill" id="overallProgressPill">0 / 26 Cultivated</div>
+        <button class="btn btn-outline" id="randomDrawBtn" type="button">Random Draw</button>
+        <button class="btn btn-outline" id="exportDataBtn" type="button">Export Journal</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Active 3-Day Focus Banner -->
+    <section class="active-sprint-card" id="activeSprintCard" aria-live="polite">
+      <div class="sprint-empty" id="sprintEmptyState">
+        <div>
+          <span class="eyebrow">3-DAY IMMERSION CYCLE</span>
+          <h2>Select a Quality from the 26-Petal Lotus</h2>
+          <p>Choose any quality below or use Random Draw to begin a focused 3-day practice cycle across Hearing, Contemplation, and Application.</p>
+        </div>
+      </div>
+
+      <div class="sprint-active hidden" id="sprintActiveState">
+        <div class="sprint-top">
+          <div>
+            <span class="eyebrow" id="activeSprintTag">ACTIVE 3-DAY SPRINT &bull; QUALITY #1</span>
+            <h2 class="sprint-title" id="activeSprintTitle">Kripalu &mdash; Merciful to Everyone</h2>
+            <p class="sprint-essence" id="activeSprintEssence"></p>
+          </div>
+          <div class="sprint-controls">
+            <div class="day-stepper" role="group" aria-label="3-Day Cycle Progress">
+              <button class="day-btn" data-day="1" type="button">Day 1: Hear</button>
+              <button class="day-btn" data-day="2" type="button">Day 2: Apply</button>
+              <button class="day-btn" data-day="3" type="button">Day 3: Realize</button>
+            </div>
+            <button class="btn btn-primary" id="completeCycleBtn" type="button">Mark Quality Cultivated</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Studio Workspace -->
+    <div class="studio-grid">
+      <!-- Left Column: Interactive 26-Petal Lotus + Filterable Directory -->
+      <section class="panel lotus-panel">
+        <div class="panel-header">
+          <div>
+            <h3>26-Petal Lotus Mandala</h3>
+            <p class="panel-desc">Click any petal to inspect its 5-book references or begin a 3-day focus.</p>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><i class="dot dot-unstarted"></i>Unstarted</span>
+            <span class="legend-item"><i class="dot dot-active"></i>Active</span>
+            <span class="legend-item"><i class="dot dot-done"></i>Cultivated</span>
+          </div>
+        </div>
+
+        <div class="lotus-wrapper">
+          <svg id="lotusSvg" viewBox="0 0 520 520" role="img" aria-label="26 Qualities Lotus Mandala"></svg>
+          <div class="lotus-center-info" id="lotusCenterInfo">
+            <span class="center-num" id="centerNum">26</span>
+            <span class="center-label" id="centerLabel">Qualities</span>
+          </div>
+        </div>
+
+        <div class="directory-toolbar">
+          <input type="search" id="searchInput" class="search-input" placeholder="Search Sanskrit or English quality..." aria-label="Search qualities" />
+          <select id="statusFilter" class="filter-select" aria-label="Filter by status">
+            <option value="all">All 26 Qualities</option>
+            <option value="unstarted">Unstarted</option>
+            <option value="active">In Progress</option>
+            <option value="completed">Cultivated</option>
+          </select>
+        </div>
+
+        <div class="quality-grid" id="qualityGrid"></div>
+      </section>
+
+      <!-- Right Column: Selected Quality Study & 3-Day Practice Drawer -->
+      <section class="panel detail-panel" id="detailPanel">
+        <div class="detail-header">
+          <div>
+            <span class="eyebrow" id="detailNumber">QUALITY 01 OF 26</span>
+            <h2 class="detail-title" id="detailTitle">Kripalu</h2>
+            <p class="detail-subtitle" id="detailSubtitle">Merciful to Everyone</p>
+          </div>
+          <div class="detail-actions">
+            <button class="btn btn-primary" id="startFocusBtn" type="button">Start 3-Day Focus</button>
+          </div>
+        </div>
+
+        <p class="detail-essence" id="detailEssence"></p>
+
+        <!-- 5-Book Scriptural Reference Tabs -->
+        <div class="section-block">
+          <div class="section-head">
+            <h4>Five-Book Scriptural Foundation</h4>
+            <span class="muted-tag">Srila Prabhupada's Books</span>
+          </div>
+          <div class="book-tabs" role="tablist">
+            <button class="book-tab active" data-book="bg" role="tab" type="button">Bhagavad-gita</button>
+            <button class="book-tab" data-book="sb" role="tab" type="button">Srimad-Bhagavatam</button>
+            <button class="book-tab" data-book="noi" role="tab" type="button">Nectar of Instruction</button>
+            <button class="book-tab" data-book="nod" role="tab" type="button">Nectar of Devotion</button>
+            <button class="book-tab" data-book="cc" role="tab" type="button">Chaitanya Charitamrita</button>
+          </div>
+          <div class="scripture-box" id="scriptureBox">
+            <div class="verse-ref" id="verseRef"></div>
+            <p class="verse-text" id="verseText"></p>
+          </div>
+        </div>
+
+        <!-- 3-Day Structured Action Plan -->
+        <div class="section-block">
+          <div class="section-head">
+            <h4>3-Day Sadhana Protocol</h4>
+            <span class="muted-tag">Check off daily vows</span>
+          </div>
+          <div class="protocol-list" id="protocolList"></div>
+        </div>
+
+        <!-- Real-Life Contemplation & Reflection Journal -->
+        <div class="section-block">
+          <div class="section-head">
+            <h4>Contemplation &amp; Self-Audit Journal</h4>
+            <button class="btn btn-ghost btn-sm" id="shareCardBtn" type="button">Copy Study Card</button>
+          </div>
+          <p class="reflection-prompt" id="reflectionPrompt"></p>
+          <textarea id="journalInput" class="journal-textarea" rows="4" placeholder="Record your realization, a pastime you remembered, or how this quality was tested today..."></textarea>
+          <div class="journal-footer">
+            <span class="save-status" id="saveStatus">Saved locally</span>
+            <button class="btn btn-outline btn-sm" id="saveJournalBtn" type="button">Save Note</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
